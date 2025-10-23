@@ -1,0 +1,100 @@
+@layout.app({ title: "Home Page" })
+
+  <!-- Card Blog -->
+  <div class="max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
+    <!-- Title -->
+    <div class="max-w-2xl mx-auto text-center mb-10 lg:mb-14">
+      <h2 class="text-2xl font-bold md:text-4xl md:leading-tight dark:text-white">
+        The Blog
+      </h2>
+      <p class="mt-1 text-gray-600 dark:text-neutral-400">
+        See how game-changing companies are making the most of every engagement with Preline.
+      </p>
+    </div>
+    <!-- End Title -->
+
+    <!-- Grid -->
+    <div class="grid lg:grid-cols-2 lg:gap-y-16 gap-10">
+      <!-- Card -->
+      @each(article in articles)
+        <a
+          class="group block rounded-xl overflow-hidden focus:outline-hidden"
+          href="{{ route('articles.show', { slug: article.slug }) }}"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+            <div class="shrink-0 relative rounded-xl overflow-hidden w-full sm:w-56 h-44">
+              <img
+                class="group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out size-full absolute top-0 start-0 object-cover rounded-xl"
+                src="{{ article.imageUrl && article.imageUrl.startsWith('http') ? article.imageUrl : await driveUrl(article.imageUrl || 'placeholder.png') }}"
+                alt="Blog Image"
+              />
+            </div>
+
+            <div class="grow">
+              <h3
+                class="text-xl font-semibold text-gray-800 group-hover:text-gray-600 dark:text-neutral-300 dark:group-hover:text-white"
+              >
+                {{ article.title }}
+              </h3>
+              <p class="mt-3 text-gray-600 dark:text-neutral-400">
+                Produce professional, reliable streams easily leveraging Preline's innovative broadcast studio
+              </p>
+              <p
+                class="mt-4 inline-flex items-center gap-x-1 text-sm text-blue-600 decoration-2 group-hover:underline group-focus:underline font-medium dark:text-blue-500"
+              >
+                Read more
+                <svg
+                  class="shrink-0 size-4"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </p>
+            </div>
+          </div>
+        </a>
+      @end
+      <!-- End Card -->
+
+    </div>
+    <!-- End Grid -->
+    <div class="py-6 px-4">
+      <nav class="flex items-center space-x-1" aria-label="Pagination">
+        <a
+          class="p-2.5 min-w-10 inline-flex justify-center items-center gap-x-2 text-sm rounded-full text-gray-800 hover:bg-gray-100 focus:outline-hidden focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-neutral-700 dark:focus:bg-neutral-700"
+          aria-label="Previous"
+          href="{{ articles.getPreviousPageUrl() || '' }}"
+        >
+          <span aria-hidden="true">«</span>
+          <span class="sr-only">Previous</span>
+        </a>
+        @each(anchor in articles.getUrlsForRange(1, articles.lastPage))
+          <a
+            href="{{ anchor.url }}"
+            class="min-w-10 flex justify-center items-center text-gray-800 hover:bg-gray-100 focus:outline-hidden focus:bg-gray-100 py-2.5 text-sm rounded-full disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:focus:bg-neutral-700 dark:hover:bg-neutral-700 {{ anchor.isActive ? 'bg-gray-200' : '' }}"
+          >
+            {{ anchor.page }}
+                    </a>
+        @endeach
+        <a
+          class="p-2.5 min-w-10 inline-flex justify-center items-center gap-x-2 text-sm rounded-full text-gray-800 hover:bg-gray-100 focus:outline-hidden focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-neutral-700 dark:focus:bg-neutral-700"
+          aria-label="Next"
+          href="{{ articles.getNextPageUrl() || '' }}"
+        >
+          <span class="sr-only">Next</span>
+          <span aria-hidden="true">»</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+  <!-- End Card Blog -->
+
+@end
